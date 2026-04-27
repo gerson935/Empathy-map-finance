@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Empathy Map — Financial Services Brand (VISTO)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,500;0,9..40,700;1,9..40,300&family=Playfair+Display:wght@700;900&display=swap');
+
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+  :root{
+    --bg:#0B1120;
+    --surface:#121B2E;
+    --surface2:#1A2640;
+    --border:#253350;
+    --text:#E2E8F0;
+    --text-dim:#8899B0;
+    --accent:#4AEDC4;
+    --accent2:#38BDF8;
+    --accent3:#A78BFA;
+    --think:#F472B6;
+    --see:#38BDF8;
+    --hear:#FBBF24;
+    --saydo:#4ADE80;
+    --pains:#FB7185;
+    --gains:#4AEDC4;
+    --radius:16px;
+    --shadow:0 8px 32px rgba(0,0,0,.4);
+  }
+
+  html{font-size:16px;scroll-behavior:smooth}
+  body{
+    font-family:'DM Sans',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    min-height:100vh;
+    overflow-x:hidden;
+    line-height:1.6;
+  }
+  body::before{
+    content:'';position:fixed;inset:0;
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 10%,rgba(74,237,196,.06),transparent),
+      radial-gradient(ellipse 60% 50% at 80% 80%,rgba(56,189,248,.05),transparent),
+      radial-gradient(ellipse 50% 40% at 50% 50%,rgba(167,139,250,.04),transparent);
+    pointer-events:none;z-index:0;
+  }
+
+  .container{max-width:1280px;margin:0 auto;padding:2rem 1.5rem;position:relative;z-index:1}
+
+  /* HEADER */
+  .header{text-align:center;margin-bottom:2.5rem}
+  .header-label{
+    display:inline-block;
+    font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--accent);
+    border:1px solid rgba(74,237,196,.3);
+    padding:.35rem 1rem;border-radius:100px;margin-bottom:1rem;
+  }
+  .header h1{
+    font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,2.8rem);
+    font-weight:900;line-height:1.15;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+    background-clip:text;
+  }
+  .header p{color:var(--text-dim);margin-top:.5rem;font-size:.95rem;max-width:640px;margin-inline:auto}
+
+  /* TOOLBAR */
+  .toolbar{
+    display:flex;align-items:center;justify-content:center;gap:.75rem;
+    margin-bottom:2rem;flex-wrap:wrap;
+  }
+  .btn{
+    font-family:inherit;font-size:.8rem;font-weight:500;
+    border:1px solid var(--border);background:var(--surface);
+    color:var(--text-dim);padding:.55rem 1.2rem;border-radius:100px;
+    cursor:pointer;transition:all .25s;
+  }
+  .btn:hover{border-color:var(--accent);color:var(--accent)}
+  .btn.active{background:rgba(74,237,196,.12);border-color:var(--accent);color:var(--accent)}
+  .btn-download{
+    background:linear-gradient(135deg,rgba(74,237,196,.15),rgba(56,189,248,.15));
+    border-color:var(--accent);color:var(--accent);
+  }
+  .btn-download:hover{background:linear-gradient(135deg,rgba(74,237,196,.25),rgba(56,189,248,.25))}
+
+  /* CENTER CIRCLE */
+  .center-wrapper{display:flex;justify-content:center;margin-bottom:2rem}
+  .center-circle{
+    width:280px;height:280px;border-radius:50%;
+    background:radial-gradient(circle at 30% 30%,var(--surface2),var(--surface));
+    border:2px solid var(--border);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:2rem;position:relative;
+    box-shadow:0 0 60px rgba(74,237,196,.08),var(--shadow);
+  }
+  .center-circle::before{
+    content:'';position:absolute;inset:-4px;border-radius:50%;
+    background:conic-gradient(var(--accent),var(--accent2),var(--accent3),var(--accent));
+    opacity:.2;z-index:-1;animation:spin 12s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .center-icon{font-size:2rem;margin-bottom:.5rem}
+  .center-title{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700}
+  .center-sub{font-size:.72rem;color:var(--text-dim);margin-top:.4rem;line-height:1.5}
+
+  /* GRID */
+  .empathy-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1.25rem;
+  }
+  @media(max-width:900px){.empathy-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.empathy-grid{grid-template-columns:1fr}}
+
+  /* CARDS */
+  .card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    overflow:hidden;
+    transition:all .35s cubic-bezier(.25,.8,.25,1);
+    cursor:pointer;position:relative;
+  }
+  .card::before{
+    content:'';position:absolute;top:0;left:0;right:0;height:3px;
+    background:var(--card-color);opacity:.8;
+  }
+  .card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 12px 40px rgba(0,0,0,.3),0 0 20px color-mix(in srgb,var(--card-color) 15%,transparent);
+    border-color:var(--card-color);
+  }
+  .card.expanded{
+    grid-column:1/-1;
+    border-color:var(--card-color);
+    box-shadow:0 0 30px color-mix(in srgb,var(--card-color) 10%,transparent);
+  }
+
+  .card-header{
+    padding:1.1rem 1.25rem .6rem;display:flex;align-items:center;gap:.7rem;
+  }
+  .card-icon{
+    width:40px;height:40px;border-radius:10px;
+    background:color-mix(in srgb,var(--card-color) 15%,transparent);
+    display:flex;align-items:center;justify-content:center;font-size:1.15rem;
+    flex-shrink:0;
+  }
+  .card-title{font-weight:700;font-size:.95rem;color:var(--card-color)}
+  .card-toggle{
+    margin-left:auto;width:24px;height:24px;
+    border-radius:50%;border:1px solid var(--border);
+    display:flex;align-items:center;justify-content:center;
+    font-size:.7rem;color:var(--text-dim);transition:all .3s;
+    background:transparent;flex-shrink:0;
+  }
+  .card.expanded .card-toggle{transform:rotate(180deg);border-color:var(--card-color);color:var(--card-color)}
+
+  .card-overview{
+    padding:0 1.25rem 1rem;
+  }
+  .card-overview p{
+    font-size:.82rem;color:var(--text-dim);line-height:1.65;
+    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .card.expanded .card-overview p{-webkit-line-clamp:unset}
+
+  .card-detail{
+    max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.25,.8,.25,1);
+  }
+  .card.expanded .card-detail{max-height:800px}
+
+  .card-detail-inner{
+    padding:0 1.25rem 1.25rem;
+    border-top:1px solid var(--border);
+    margin-top:.5rem;padding-top:1rem;
+  }
+
+  .detail-item{
+    display:flex;align-items:flex-start;gap:.5rem;
+    margin-bottom:.6rem;position:relative;
+  }
+  .detail-bullet{
+    width:6px;height:6px;border-radius:50%;
+    background:var(--card-color);margin-top:.45rem;flex-shrink:0;
+  }
+  .detail-text{font-size:.8rem;color:var(--text);line-height:1.6}
+
+  .citation{
+    display:inline-block;
+    font-size:.62rem;color:var(--accent);
+    background:rgba(74,237,196,.08);
+    padding:.1rem .4rem;border-radius:4px;
+    margin-left:.25rem;cursor:help;
+    border:1px solid rgba(74,237,196,.15);
+    position:relative;
+  }
+  .citation:hover .citation-tip{opacity:1;visibility:visible;transform:translateY(0)}
+  .citation-tip{
+    position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%) translateY(4px);
+    background:var(--surface2);border:1px solid var(--border);
+    padding:.5rem .75rem;border-radius:8px;font-size:.7rem;color:var(--text);
+    width:260px;text-align:left;z-index:100;
+    opacity:0;visibility:hidden;transition:all .2s;
+    box-shadow:var(--shadow);line-height:1.5;
+    pointer-events:none;
+  }
+
+  /* INSIGHT SECTION */
+  .insight-section{
+    margin-top:2.5rem;padding:2rem;
+    background:linear-gradient(135deg,rgba(74,237,196,.06),rgba(56,189,248,.04));
+    border:1px solid rgba(74,237,196,.2);border-radius:var(--radius);
+    position:relative;overflow:hidden;
+  }
+  .insight-section::before{
+    content:'\u201C';position:absolute;top:-10px;left:16px;
+    font-family:'Playfair Display',serif;font-size:6rem;
+    color:rgba(74,237,196,.1);line-height:1;
+  }
+  .insight-label{
+    font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;
+    color:var(--accent);font-weight:700;margin-bottom:.75rem;
+  }
+  .insight-text{
+    font-family:'Playfair Display',serif;
+    font-size:clamp(1rem,2vw,1.2rem);
+    line-height:1.7;font-weight:700;
+    color:var(--text);
+    font-style:italic;
+  }
+  .insight-justify{
+    margin-top:1rem;font-size:.82rem;color:var(--text-dim);line-height:1.7;
+  }
+
+  /* FOOTER */
+  .map-footer{
+    margin-top:2rem;text-align:center;
+    font-size:.72rem;color:var(--text-dim);
+    padding:1rem 0;border-top:1px solid var(--border);
+  }
+
+  /* PRINT */
+  @media print{
+    body{background:#fff;color:#1a1a1a}
+    body::before{display:none}
+    .toolbar{display:none}
+    .card{break-inside:avoid;border-color:#ddd;box-shadow:none}
+    .card::before{background:var(--card-color)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .card-detail{max-height:none!important}
+    .card-overview p{-webkit-line-clamp:unset!important}
+    .center-circle{border-color:#ccc;box-shadow:none}
+    .center-circle::before{display:none}
+    .insight-section{border-color:#ccc;background:rgba(0,0,0,.02)}
+    .header h1{-webkit-text-fill-color:#1a1a1a;color:#1a1a1a;background:none}
+    .card-title,.card-icon{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+    .detail-bullet{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+    .citation{display:none}
+  }
+
+  /* ANIMATIONS */
+  .card{opacity:0;transform:translateY(20px);animation:fadeUp .5s ease forwards}
+  .card:nth-child(1){animation-delay:.1s}
+  .card:nth-child(2){animation-delay:.18s}
+  .card:nth-child(3){animation-delay:.26s}
+  .card:nth-child(4){animation-delay:.34s}
+  .card:nth-child(5){animation-delay:.42s}
+  .card:nth-child(6){animation-delay:.5s}
+  @keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+
+  .center-circle{animation:fadeIn .6s ease}
+  @keyframes fadeIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+</style>
+</head>
+<body>
+
+<div class="container" id="empathy-map">
+
+  <div class="header">
+    <div class="header-label">Branding Research Project — ESAN University 2026-1</div>
+    <h1>Customer Empathy Map</h1>
+    <p>Financial Services Brand — Fintech Microlending Platform for Peru's Credit-Invisible Population</p>
+  </div>
+
+  <div class="toolbar">
+    <button class="btn active" id="btn-overview" onclick="setMode('overview')">Overview</button>
+    <button class="btn" id="btn-detail" onclick="setMode('detail')">Detailed</button>
+    <button class="btn" onclick="expandAll()">Expand All</button>
+    <button class="btn" onclick="collapseAll()">Collapse All</button>
+    <button class="btn btn-download" onclick="downloadPDF()">⬇ Download PDF</button>
+  </div>
+
+  <div class="center-wrapper">
+    <div class="center-circle">
+      <div class="center-icon">👤</div>
+      <div class="center-title">Target Segment</div>
+      <div class="center-sub">
+        Age 21–35 · Informal Economy Workers<br>
+        PEN 1,200–3,500/mo · Urban Peru<br>
+        Gig workers, vendors, independent<br>
+        service providers · Digital-native
+      </div>
+    </div>
+  </div>
+
+  <div class="empathy-grid">
+
+    <!-- THINK & FEEL -->
+    <div class="card" style="--card-color:var(--think)" onclick="toggleCard(this)">
+      <div class="card-header">
+        <div class="card-icon">💭</div>
+        <div class="card-title">Think & Feel</div>
+        <div class="card-toggle">▼</div>
+      </div>
+      <div class="card-overview">
+        <p>They worry about financial emergencies with no safety net. They feel frustrated that banks reject them despite being hardworking. They dream of owning a small business or improving their home, but feel anxious about financial vulnerability.</p>
+      </div>
+      <div class="card-detail">
+        <div class="card-detail-inner">
+          <div class="detail-item"><div class="detail-bullet"></div><div class="detail-text">Constant worry about unexpected costs — health emergencies, equipment breakdowns, rent gaps — with no formal credit access to absorb shocks</div></div>
+          <div class="detail-item"><div class="detail-bullet"></div><div class="detail-text">Deep frustration at being rejected by banks despite daily economic productivity — they know they are reliable but can't prove it formally</div></div>
+          <div class="detail-item"><div class="detail-bullet"></div><div class="detail-text">Aspirations of upward mobility: small business ownership, motorcycle/vehicle purchase, home improvements <span class="citation">Src<span class="citation-tip">Source: Consumer_Lending_in_Peru.pdf — Home lending performance linked to home repairs was notably strong in 2025</span></span></div></div>
+          <div class="detail-item"><div class="detail-bullet"></div><div class="detail-text">Pride in self-sufficiency mixed with anxiety about one financial crisis undoing years of progress</div></div>
+          <div class="detail-item"><div class="detail-bullet"></div><div class="detail-text">Feel invisible to the formal financial system — they move money every day through Yape but have zero credit history <span class="citation">Src<span class="citation-tip">Source: Financial_Cards_and_Payments_in_Peru.pdf — Mobile payments CAGR 22.9% (2020-2025), reaching PEN 23.7B; Yape as mass-adopted wallet</span></span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEE -->
+    <div class="card" style="--card-color:var(--see)" onclick="toggleCard(this)">
+      <div class="card-header">
+        <div class="card-icon">👁</div>
+        <div class="card-title">See</div>
+        <div class="card-toggle">▼</div>
+      </div>
+      <div class="card-overview">
+        <p>Yape and Plin QR codes everywhere in daily life. Bank advertisements requiring documentation they lack. Peers resorting to exploitative informal lenders. Fintech ads on social media promising fast loans.</p>
+      </div>
+      <div class="card-detail">
+        <div class="card-detail-inner">
+          <div class="detail-item"><div class="detail-bullet"></div><div class="detail-text">Yape/Plin QR codes in every market stall, bodega, and street corner — digital payments are the visible norm <span class="citation">Src<span class="citation-tip">Source: Financial_Cards_and_Payments_in_Peru.pdf — Contactless cards 95.9% of circulation; massive shift from cash to digital</span></span></div></div>
+          <div class="detail-item"><div class="detail-bullet"></div><div class="detail-text">Bank credit card campaigns showing formal employees — imagery that signals "this is not for you"</div></div>
+          <div class="detail-item"><div class="detail-bullet"></div><div class="detail-text">BCP branches with 300+ locations and 5,600 agents, but serving the formally employed <span class="citation">Src<span class="citation-tip">Source: Financial_Cards_and_Payments_in_Peru.pdf — BCP competitive landscape section detailing extensive network</span></span></div></div>
+          <div class="detail-item"><div class="detail-bullet"></div><div class="detail-text">Peers caught in predatory lending cycles with "prestamistas" (informal money lenders) charging exploitative rates</div></div>
+          <div class="detail-item"><div class="detail-bullet"></div><div class="detail-text">Social media fintech ads promising "préstamos en minutos" — appealing but trust is unclear</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HEAR -->
+    <div class="card" style="--card-color:var(--hear)" onclick="toggleCard(this)">
+      <div class="card-header">
+        <div class="card-icon">👂</div>
+        <div class="card-title">Hear</div>
+        <div class="card-toggle">▼</div>
+      </div>
+      <div class="card-overview">
+        <p>From family: "Be careful with debts, don't trust banks." From peers: success stories of digital loans. From media: Yape microloans and BNPL growth. From traditional banks: silence — they are not the target.</p>
+      </div>
+      <div class="card-detail">
+        <div class="card-detail-inner">
+          <div class="detail-item"><div class="detail-bullet"></div><div class="detail-text">Family: "Cuidado con las deudas" — generational distrust of formal financial institutions, rooted in past experiences of exclusion</div></div>
+          <div class="detail-item"><div class="detail-bullet"></div><div class="detail-text">Peers: "Me dieron un préstamo en Yape en 5 minutos desde el celular" — word of mouth about digital lending success <span class="citation">Src<span class="citation-tip">Source: Consumer_Lending_in_Peru.pdf — Yape offers instant microloans PEN 150–7,000; fintech platforms increasingly visible</span></span></div></div>
+          <div class="detail-item"><div class="detail-bullet"></div><div class="detail-text">Media: Coverage of BNPL growth (Cuotéalo, Powerpay, aCuotaz) and the Peru Lending fintech association <span class="citation">Src<span class="citation-tip">Source: Consumer_Lending_in_Peru.pdf — Peru Lending association formed by Wolet, Merite, Contigo, Kashin, Payjoy, Enazul, Wandoo</span></span></div></div>
+          <div class="detail-item"><div class="detail-bullet"></div><div class="detail-text">Traditional banks: Near-total silence directed at informal workers — marketing focused on formal employees, salaried professionals</div></div>
+          <div class="detail-item"><div class="detail-bullet"></div><div class="detail-text">Government: Announcements about Banco de la Nación expansion to social assistance recipients <span class="citation">Src<span class="citation-tip">Source: Financial_Cards_and_Payments_in_Peru.pdf — BN expanding debit cards to unbanked social assistance groups</span></span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SAY & DO -->
+    <div class="card" style="--card-color:var(--saydo)" onclick="toggleCard(this)">
+      <div class="card-header">
+        <div class="card-icon">🗣</div>
+        <div class="card-title">Say & Do</div>
+        <div class="card-toggle">▼</div>
+      </div>
+      <div class="card-overview">
+        <p>They say they want financial independence. They use Yape/Plin daily for transactions. They borrow from family or informal lenders in emergencies. They avoid banks due to complexity and fear of rejection.</p>
+      </div>
+      <div class="card-detail">
+        <div class="card-detail-inner">
+          <div class="detail-item"><div class="detail-bullet"></div><div class="detail-text">SAY: "Quiero salir adelante solo/a" — strong verbal commitment to self-sufficiency and upward mobility</div></div>
+          <div class="detail-item"><div class="detail-bullet"></div><div class="detail-text">DO: Make dozens of Yape/Plin transactions weekly — their digital payment footprint is rich but uncaptured <span class="citation">Src<span class="citation-tip">Source: Financial_Cards_and_Payments_in_Peru.pdf — Mobile e-commerce payments PEN 23.7B in 2025; QR code adoption surging</span></span></div></div>
+          <div class="detail-item"><div class="detail-bullet"></div><div class="detail-text">DO: Borrow from family members first, then from informal lenders when family can't help — rarely from formal institutions</div></div>
+          <div class="detail-item"><div class="detail-bullet"></div><div class="detail-text">CONTRADICTION: Say they "don't need banks" but actively seek credit alternatives on their phones — the avoidance is protective, not preferential</div></div>
+          <div class="detail-item"><div class="detail-bullet"></div><div class="detail-text">DO: Check phone apps multiple times daily — deeply engaged with digital platforms, familiar with app-based experiences</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAINS -->
+    <div class="card" style="--card-color:var(--pains)" onclick="toggleCard(this)">
+      <div class="card-header">
+        <div class="card-icon">⚡</div>
+        <div class="card-title">Pains</div>
+        <div class="card-toggle">▼</div>
+      </div>
+      <div class="card-overview">
+        <p>Rejection from banks with no credit history. Exploitative rates from informal lenders. Hidden fees in fintech products. No way to build credit from daily activity. Shame associated with borrowing.</p>
+      </div>
+      <div class="card-detail">
+        <div class="card-detail-inner">
+          <div class="detail-item"><div class="detail-bullet"></div><div class="detail-text"><strong>EXTREME:</strong> Systematic rejection by banks — interest rate caps led institutions to restrict lending to those without credit history <span class="citation">Src<span class="citation-tip">Source: Consumer_Lending_in_Peru.pdf — "Studies indicating that the imposition of caps led financial institutions to restrict the granting of loans to people with no credit history"</span></span></div></div>
+          <div class="detail-item"><div class="detail-bullet"></div><div class="detail-text"><strong>EXTREME:</strong> Exploitative interest rates and predatory practices from informal "prestamistas" — the only available alternative</div></div>
+          <div class="detail-item"><div class="detail-bullet"></div><div class="detail-text"><strong>SEVERE:</strong> Hidden fees and opaque terms in existing fintech products — total cost unclear until after committing</div></div>
+          <div class="detail-item"><div class="detail-bullet"></div><div class="detail-text"><strong>MODERATE:</strong> No mechanism to build a credit profile from daily economic activity — the system doesn't capture their reliability</div></div>
+          <div class="detail-item"><div class="detail-bullet"></div><div class="detail-text"><strong>MODERATE:</strong> Emergency financial needs (health crises, equipment failure) with zero safety net — timing is critical</div></div>
+          <div class="detail-item"><div class="detail-bullet"></div><div class="detail-text"><strong>EMOTIONAL:</strong> Shame and social stigma associated with needing to borrow — perceived as failure rather than normal financial management</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GAINS -->
+    <div class="card" style="--card-color:var(--gains)" onclick="toggleCard(this)">
+      <div class="card-header">
+        <div class="card-icon">✦</div>
+        <div class="card-title">Gains</div>
+        <div class="card-toggle">▼</div>
+      </div>
+      <div class="card-overview">
+        <p>Instant access to small amounts when needed. Transparent repayment terms. Building a credit history from real activity. Feeling respected as a legitimate economic actor. Investing in income-generating assets.</p>
+      </div>
+      <div class="card-detail">
+        <div class="card-detail-inner">
+          <div class="detail-item"><div class="detail-bullet"></div><div class="detail-text"><strong>Required:</strong> Instant loan disbursement to mobile wallet (Yape/Plin) — liquidity must be immediate, not next-day</div></div>
+          <div class="detail-item"><div class="detail-bullet"></div><div class="detail-text"><strong>Expected:</strong> Clear, fixed repayment terms with no hidden fees — total cost in soles shown before accepting <span class="citation">Src<span class="citation-tip">Source: Consumer_Lending_in_Peru.pdf — Market players competing with "innovative and creative products" offering "affordable personal loans"</span></span></div></div>
+          <div class="detail-item"><div class="detail-bullet"></div><div class="detail-text"><strong>Desired:</strong> Building a portable credit score from transaction history — every on-time payment opens future doors</div></div>
+          <div class="detail-item"><div class="detail-bullet"></div><div class="detail-text"><strong>Desired:</strong> Feeling respected and treated as a legitimate economic actor — financial dignity, not charity</div></div>
+          <div class="detail-item"><div class="detail-bullet"></div><div class="detail-text"><strong>Unexpected:</strong> Progressive "graduation" model — start with PEN 150, grow to PEN 10,000+ with consistent repayment</div></div>
+          <div class="detail-item"><div class="detail-bullet"></div><div class="detail-text"><strong>Unexpected:</strong> Ability to invest in income-generating activities (tools, inventory, vehicle) with accessible credit</div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- INSIGHT -->
+  <div class="insight-section">
+    <div class="insight-label">★ Core Customer Insight</div>
+    <div class="insight-text">"Despite being among the most economically active and digitally engaged citizens in Peru — making dozens of Yape transactions weekly — informal workers actually feel financially invisible, because the system that processes their money every day refuses to recognize them as creditworthy. They don't want charity or easy money; they want the dignity of being seen as someone worth lending to."</div>
+    <div class="insight-justify"><strong>Data Justification:</strong> Mobile payments reached a CAGR of 22.9% (2020–2025) driven by informal-economy adoption, yet interest rate caps caused banks to restrict credit to those without formal history. The paradox: the people driving Peru's digital payment revolution are excluded from its credit benefits. This is not about money access — it's about recognition access.</div>
+  </div>
+
+  <div class="map-footer">
+    Empathy Map — Financial Services Brand | Branding Course, ESAN University 2026-1 | Data sources: Euromonitor International, Consumer Lending in Peru (March 2026) & Financial Cards and Payments in Peru (March 2026)
+  </div>
+
+</div>
+
+<script>
+function toggleCard(card) {
+  const wasExpanded = card.classList.contains('expanded');
+  if (document.querySelector('[data-mode]')?.dataset.mode !== 'detail') {
+    // In overview mode, just toggle individual cards
+  }
+  card.classList.toggle('expanded');
+}
+
+function setMode(mode) {
+  document.getElementById('btn-overview').classList.toggle('active', mode === 'overview');
+  document.getElementById('btn-detail').classList.toggle('active', mode === 'detail');
+  const cards = document.querySelectorAll('.card');
+  if (mode === 'detail') {
+    cards.forEach(c => c.classList.add('expanded'));
+  } else {
+    cards.forEach(c => c.classList.remove('expanded'));
+  }
+}
+
+function expandAll() {
+  document.querySelectorAll('.card').forEach(c => c.classList.add('expanded'));
+  document.getElementById('btn-detail').classList.add('active');
+  document.getElementById('btn-overview').classList.remove('active');
+}
+
+function collapseAll() {
+  document.querySelectorAll('.card').forEach(c => c.classList.remove('expanded'));
+  document.getElementById('btn-overview').classList.add('active');
+  document.getElementById('btn-detail').classList.remove('active');
+}
+
+function downloadPDF() {
+  // Expand all cards for print
+  const cards = document.querySelectorAll('.card');
+  cards.forEach(c => c.classList.add('expanded'));
+  setTimeout(() => { window.print(); }, 300);
+}
+</script>
+
+</body>
+</html>
